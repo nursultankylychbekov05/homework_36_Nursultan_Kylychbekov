@@ -1,0 +1,8 @@
+USE study_database;
+
+SELECT DISTINCT 
+    p.product AS product_name
+FROM actions a
+JOIN products p ON a.product_id = p.id
+WHERE a.action_date >= '2017-01-01'
+  AND a.action_date < '2018-01-01';

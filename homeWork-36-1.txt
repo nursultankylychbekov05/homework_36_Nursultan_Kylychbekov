@@ -1,0 +1,14 @@
+USE study_database;
+
+SELECT 
+    p.product AS product_name,
+    DATE(a.action_date) AS delivery_date,
+    a.qty AS quantity,
+    (a.qty * a.price) AS total_sum
+FROM actions a
+JOIN products p ON a.product_id = p.id
+JOIN categories c ON p.category_id = c.id
+WHERE c.category = 'Monitors'
+  AND a.action_date < '2017-01-01'
+ORDER BY a.qty DESC
+LIMIT 5;

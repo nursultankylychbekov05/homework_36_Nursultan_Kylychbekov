@@ -1,0 +1,15 @@
+USE study_database;
+
+SELECT 
+    a.id AS action_id,
+    a.action_date,
+    p.product AS product_name,
+    s.supplier AS supplier_name,
+    a.qty AS quantity,
+    a.price AS purchase_price
+FROM actions a
+JOIN products p ON a.product_id = p.id
+JOIN suppliers s ON a.supplier_id = s.id
+WHERE a.action_date >= '2016-01-010'
+  AND a.action_date < '2016-02-01'
+ORDER BY a.action_date DESC;
